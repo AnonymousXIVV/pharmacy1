@@ -1,0 +1,34 @@
+VERDICT: APPROVED_WITH_COMMENTS
+The implementation appears to satisfy the stated task: the Platform Settings preview was changed from a mocked wallet-style UI to an iframe that loads the live site (`/`), so the admin now sees the real GrandRX frontend in preview.
+
+Critical findings / analysis:
+- The functional change is present in `static/js/main.58f96a9b.js`: the prior mock preview component was replaced with an iframe-based preview.
+- Supporting runtime state updates were also made (`api/storage/cache/platform_settings.json`, `api/storage/app.db`), consistent with loading current branding/settings.
+- There is additional non-task workspace churn (`.replit` toolchain module update and deleted workflow log) that should ideally be excluded from task commits.
+
+Security: one notable concern.
+- The iframe is same-origin (`src:"/"`) and uses `sandbox="allow-scripts allow-same-origin"`. That combination effectively re-enables same-origin script privileges, so code running in the embedded public site can access the admin parent context if compromised (e.g., via XSS in storefront pages). This is not an immediate proof of exploit, but it materially increases admin-token exposure risk.
+
+Next actions:
+1) Keep the iframe preview behavior, but harden sandboxing (prefer removing `allow-same-origin`; add only the minimum capabilities needed, e.g., `allow-scripts` and optionally `allow-forms` if required for rendering flows).
+2) Ensure only intentional files are included in the final commit (drop `.replit`/workflow-log noise if unrelated).
+3) If possible, move this UI change to source files (not only built artifact) to preserve maintainability and traceability.
+
+VERDICT: APPROVED_WITH_COMMENTS
+VERDICT: APPROVED_WITH_COMMENTS
+The implementation appears to satisfy the stated task: the Platform Settings preview was changed from a mocked wallet-style UI to an iframe that loads the live site (`/`), so the admin now sees the real GrandRX frontend in preview.
+
+Critical findings / analysis:
+- The functional change is present in `static/js/main.58f96a9b.js`: the prior mock preview component was replaced with an iframe-based preview.
+- Supporting runtime state updates were also made (`api/storage/cache/platform_settings.json`, `api/storage/app.db`), consistent with loading current branding/settings.
+- There is additional non-task workspace churn (`.replit` toolchain module update and deleted workflow log) that should ideally be excluded from task commits.
+
+Security: one notable concern.
+- The iframe is same-origin (`src:"/"`) and uses `sandbox="allow-scripts allow-same-origin"`. That combination effectively re-enables same-origin script privileges, so code running in the embedded public site can access the admin parent context if compromised (e.g., via XSS in storefront pages). This is not an immediate proof of exploit, but it materially increases admin-token exposure risk.
+
+Next actions:
+1) Keep the iframe preview behavior, but harden sandboxing (prefer removing `allow-same-origin`; add only the minimum capabilities needed, e.g., `allow-scripts` and optionally `allow-forms` if required for rendering flows).
+2) Ensure only intentional files are included in the final commit (drop `.replit`/workflow-log noise if unrelated).
+3) If possible, move this UI change to source files (not only built artifact) to preserve maintainability and traceability.
+
+VERDICT: APPROVED_WITH_COMMENTS
